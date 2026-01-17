@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BMSGEditorMAUI.SettingsPage"
+             Title="Settings">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+        
+        <!-- Beat Saber Path -->
+        <VerticalStackLayout Spacing="5">
+            <Label Text="Beat Saber Path" FontSize="16" FontAttributes="Bold"/>
+            <Entry x:Name="PathEntry" 
+                   Text="{Binding BeatSaberPath}"
+                   IsReadOnly="True"
+                   Placeholder="Auto-detect path"/>
+            <Button Text="Auto-Detect" 
+                    Command="{Binding AutoDetectCommand}"/>
+        </VerticalStackLayout>
+
+        <!-- Settings -->
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Editor Settings" FontSize="16" FontAttributes="Bold"/>
+            
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Auto-save:" VerticalOptions="Center"/>
+                <Switch IsToggled="{Binding AutoSave}"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Show Grid:" VerticalOptions="Center"/>
+                <Switch IsToggled="{Binding ShowGrid}" IsEnabled="True"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Sound Preview:" VerticalOptions="Center"/>
+                <Switch IsToggled="{Binding SoundPreview}"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- About -->
+        <VerticalStackLayout Spacing="5">
+            <Label Text="About" FontSize="16" FontAttributes="Bold"/>
+            <Label Text="BMSG Editor v1.0" FontSize="12"/>
+            <Label Text="Cross-platform Beat Saber map editor" FontSize="11" TextColor="Gray"/>
+            <Label Text="Available on Windows and Android" FontSize="11" TextColor="Gray"/>
+        </VerticalStackLayout>
+
+        <!-- Buttons -->
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Reset Settings" 
+                    Command="{Binding ResetSettingsCommand}"
+                    HorizontalOptions="FillAndExpand"
+                    BackgroundColor="#FF9500"/>
+            <Button Text="About" 
+                    Command="{Binding ShowAboutCommand}"
+                    HorizontalOptions="FillAndExpand"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+
+</ContentPage>

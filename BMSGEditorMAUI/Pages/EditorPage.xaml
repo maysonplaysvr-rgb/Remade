@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BMSGEditorMAUI.EditorPage"
+             Title="Map Editor">
+    
+    <VerticalStackLayout Padding="20" Spacing="15">
+        
+        <!-- Note Type Selection -->
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Note Type:" VerticalOptions="Center" FontSize="14" FontAttributes="Bold"/>
+            <Picker x:Name="NoteTypePicker" 
+                    ItemsSource="{Binding NoteTypes}" 
+                    SelectedItem="{Binding SelectedNoteType}"
+                    WidthRequest="150"/>
+        </HorizontalStackLayout>
+
+        <!-- Cut Direction Selection -->
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Direction:" VerticalOptions="Center" FontSize="14" FontAttributes="Bold"/>
+            <Picker x:Name="DirectionPicker" 
+                    ItemsSource="{Binding CutDirections}" 
+                    SelectedItem="{Binding SelectedDirection}"
+                    WidthRequest="150"/>
+        </HorizontalStackLayout>
+
+        <!-- Time Input -->
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Time (s):" VerticalOptions="Center" FontSize="14" FontAttributes="Bold"/>
+            <Entry x:Name="TimeEntry" 
+                   Text="{Binding CurrentTime}" 
+                   Keyboard="Numeric"
+                   WidthRequest="100"
+                   Placeholder="0.0"/>
+        </HorizontalStackLayout>
+
+        <!-- Grid Display -->
+        <Frame BorderColor="Gray" CornerRadius="10" Padding="0">
+            <Grid x:Name="NoteGrid" 
+                  RowDefinitions="*, *, *"
+                  ColumnDefinitions="*, *, *, *"
+                  RowSpacing="2"
+                  ColumnSpacing="2"
+                  BackgroundColor="#333333"
+                  Padding="2">
+                <!-- Grid cells will be generated dynamically -->
+            </Grid>
+        </Frame>
+
+        <!-- Actions -->
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Save Map" 
+                    Command="{Binding SaveMapCommand}"
+                    HorizontalOptions="FillAndExpand"/>
+            <Button Text="Load Map" 
+                    Command="{Binding LoadMapCommand}"
+                    HorizontalOptions="FillAndExpand"/>
+        </HorizontalStackLayout>
+
+        <!-- Playtest Button -->
+        <Button Text="🎮 Playtest Map" 
+                Command="{Binding PlaytestCommand}"
+                BackgroundColor="#FF6B6B"
+                TextColor="White"
+                FontSize="16"
+                FontAttributes="Bold"
+                Padding="10"/>
+
+        <!-- Status -->
+        <Label x:Name="StatusLabel" 
+               Text="{Binding Status}"
+               FontSize="12"
+               TextColor="Gray"/>
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0-android</TargetFramework>
+    <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AndroidMinimumVersion>21</AndroidMinimumVersion>
+    <AndroidTargetSdkVersion>31</AndroidTargetSdkVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <AndroidKeyStore>false</AndroidKeyStore>
+    <PublishTrimmed>true</PublishTrimmed>
+    
+    <!-- Quest 2 specific -->
+    <AndroidAbiFilters>arm64-v8a</AndroidAbiFilters>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.6.1.3" />
+  </ItemGroup>
+
+</Project>

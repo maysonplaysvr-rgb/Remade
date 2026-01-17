@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BMSGEditorMAUI.FilesPage"
+             Title="Map Files">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Your Maps" FontSize="20" FontAttributes="Bold"/>
+        
+        <!-- Map List -->
+        <CollectionView x:Name="MapsCollection"
+                        ItemsSource="{Binding MapFiles}"
+                        SelectionMode="Single"
+                        SelectedItemChangedCommand="{Binding SelectMapCommand}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" Margin="0,5" BorderColor="Gray" CornerRadius="10">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding Notes}" FontSize="12" TextColor="Gray"/>
+                            <Label Text="{Binding Modified}" FontSize="11" TextColor="LightGray"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Action Buttons -->
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="New Map" 
+                    Command="{Binding NewMapCommand}"
+                    HorizontalOptions="FillAndExpand"/>
+            <Button Text="Delete" 
+                    Command="{Binding DeleteMapCommand}"
+                    HorizontalOptions="FillAndExpand"
+                    BackgroundColor="#FF6B6B"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+
+</ContentPage>

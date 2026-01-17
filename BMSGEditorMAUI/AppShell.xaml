@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BMSGEditorMAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent
+            Title="Editor"
+            ContentTemplate="{DataTemplate local:EditorPage}"
+            Route="EditorPage" />
+        
+        <ShellContent
+            Title="Files"
+            ContentTemplate="{DataTemplate local:FilesPage}"
+            Route="FilesPage" />
+        
+        <ShellContent
+            Title="Settings"
+            ContentTemplate="{DataTemplate local:SettingsPage}"
+            Route="SettingsPage" />
+    </TabBar>
+
+</Shell>

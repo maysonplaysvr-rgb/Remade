@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.Maui.Sdk">
+    <PropertyGroup>
+        <TargetFrameworks>net8.0-android;net8.0-windows10.0.19041.0</TargetFrameworks>
+        <TargetFrameworks Condition="$([msbuild]::GetTargetPlatformVersion()) == '10.0'">$(TargetFrameworks);net8.0-windows</TargetFrameworks>
+        <UseMaui>true</UseMaui>
+        <SingleProject>true</SingleProject>
+
+        <!-- Display name -->
+        <ApplicationTitle>BMSG Editor</ApplicationTitle>
+
+        <!-- App Identifier -->
+        <ApplicationId>com.bmsg.editor</ApplicationId>
+        <ApplicationVersion>1</ApplicationVersion>
+
+        <!-- Versions -->
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+
+        <!-- Required for Android -->
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier()) == 'android'">21.0</SupportedOSPlatformVersion>
+
+        <!-- Required for Windows -->
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier()) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+
+        <PublishTrimmed>true</PublishTrimmed>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Newtonsoft.Json for JSON support -->
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+        
+        <!-- CommunityToolkit.Mvvm for MVVM patterns -->
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <MauiXaml Include="**\*.xaml" />
+        <None Remove="**\*.xaml.cs" />
+        <Compile Update="**\*.xaml.cs" DependentUpon="%(Filename)" />
+    </ItemGroup>
+
+    <!-- Required for Android -->
+    <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier()) == 'android'">
+        <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.6.1.3" />
+    </ItemGroup>
+</Project>
